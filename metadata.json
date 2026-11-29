@@ -1,0 +1,6 @@
+{
+  "name": "VELOR",
+  "description": "VELOR — Next-generation cinematic streaming platform with multi-profile discovery, adaptive playback, and hardened Firebase architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

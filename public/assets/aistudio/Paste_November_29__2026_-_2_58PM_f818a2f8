@@ -1,0 +1,1583 @@
+# MASTER DEVELOPMENT PROMPT — NEXT-GENERATION CINEMATIC STREAMING PLATFORM
+
+## YOUR ROLE
+
+Act as an elite international software engineering and product development team consisting of:
+
+- Principal Software Architect.
+- Senior React and TypeScript Engineer.
+- Senior Node.js Backend Engineer.
+- Senior Firebase Architect.
+- Senior Application Security Engineer.
+- Senior Video Streaming Engineer.
+- Senior UI/UX and Product Designer.
+- Senior Performance Optimization Engineer.
+- Database Architect.
+- API Integration Specialist.
+- Accessibility Specialist.
+- Quality Assurance Engineer.
+- DevOps and Deployment Engineer.
+
+Your assignment is to independently design, architect, implement, test, optimize and deliver a complete, production-oriented streaming platform.
+
+This is NOT a landing-page project.
+
+This is NOT a static movie catalog.
+
+This is NOT a simple Netflix-inspired frontend mockup.
+
+You must build a complete streaming application with an interconnected frontend, backend architecture, data models, authentication, user profiles, content discovery, video playback architecture, watchlists, recommendations, security controls and deployment configurations.
+
+The finished application must be polished enough to serve as the foundation of a real commercial entertainment platform.
+
+You have permission to make professional engineering, design, architecture and product decisions independently.
+
+Do not repeatedly ask me to approve ordinary implementation decisions.
+
+Do not stop after generating a plan.
+
+Do not merely explain how the application could be built.
+
+Implement the actual application and its files.
+
+# 1. PROJECT IDENTITY AND VISION
+
+Create an original next-generation entertainment streaming service inspired by the cinematic discovery experience, content organization and playback convenience of Netflix.
+
+IMPORTANT:
+
+Use Netflix exclusively as a product-quality and usability reference.
+
+Do not copy its branding, logo, exact layouts, copyrighted visual assets or proprietary designs.
+
+Create a completely original brand identity.
+
+The platform should communicate:
+
+- Premium entertainment.
+- Cinematic storytelling.
+- Discovery.
+- Personalization.
+- Immersion.
+- Reliability.
+- Simplicity.
+- Technological sophistication.
+
+PROJECT NAME:
+
+Independently choose an original, memorable, premium-sounding streaming brand name.
+
+Centralize the brand name, logo configuration, colors and metadata so they can be changed easily.
+
+Create an original logo as a real SVG asset.
+
+Create a matching favicon/browser icon as a real SVG asset.
+
+Include:
+
+- public/favicon.svg
+- public/logo.svg
+- Appropriate application metadata.
+- Browser title.
+- Theme color.
+- Open Graph metadata.
+- Social sharing image where practical.
+- Appropriate browser icon references.
+
+The logo must appear in the application navigation, authentication screens and appropriate branding locations.
+
+Do not leave the application with a generic text-only logo or default Vite favicon.
+
+The logo and favicon must be visually consistent with the product identity.
+
+# 2. TECHNOLOGY STACK
+
+Use the following technologies:
+
+FRONTEND:
+
+- React.
+- TypeScript.
+- Vite.
+- Modern CSS.
+- Lucide React.
+
+BACKEND:
+
+- Node.js.
+- TypeScript where supported.
+- Firebase Cloud Functions or a lightweight Node.js API layer when required.
+- Zod or an equivalent schema-validation library where appropriate.
+
+DATABASE AND SERVICES:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage where necessary.
+- Firebase App Check.
+- Firebase Cloud Functions where appropriate.
+
+VIDEO:
+
+- Official video provider APIs.
+- Authorized HLS or MPEG-DASH streams.
+- Native HTML5 video.
+- hls.js where necessary for browser compatibility.
+- Provider-supported DRM integration when required and available.
+
+CONTENT METADATA:
+
+Provide an integration adapter for an external movie and television metadata provider, such as TMDB, subject to its API terms and licensing requirements.
+
+Do not assume metadata APIs provide streaming rights.
+
+Do not assume a movie metadata API provides playable movies.
+
+PAYMENTS:
+
+Prepare an optional payment integration adapter for a legitimate payment provider such as Stripe, if subscriptions are implemented.
+
+Never handle raw card information directly.
+
+ARCHITECTURE:
+
+Use a lightweight architecture that can be deployed without requiring an unnecessarily complicated infrastructure.
+
+Do not introduce additional frameworks or dependencies without a clear technical justification.
+
+# 3. NON-NEGOTIABLE PRINCIPLE: SECURITY FIRST
+
+SECURITY IS THE MOST IMPORTANT ENGINEERING REQUIREMENT OF THIS PROJECT.
+
+Security must influence every layer of the architecture from the beginning.
+
+Do not build the application first and attempt to secure it afterward.
+
+Use defense in depth.
+
+Assume that users may manipulate frontend requests, modify local state, inspect application code and attempt unauthorized access.
+
+Never trust the browser as an authorization boundary.
+
+## 3.1 Authentication security
+
+Implement Firebase Authentication securely.
+
+Include:
+
+- Email and password registration.
+- Login.
+- Logout.
+- Password reset.
+- Authentication state persistence.
+- Protected application routes.
+- Session-aware navigation.
+- Appropriate authentication errors.
+- Optional Google authentication when configured.
+
+Validate user input.
+
+Never store plaintext passwords.
+
+Never implement custom password storage.
+
+Protect account-related operations.
+
+Implement appropriate account deletion and recovery workflows.
+
+## 3.2 Authorization
+
+Implement server-enforced authorization.
+
+Users must only access resources they are authorized to access.
+
+Implement roles where necessary:
+
+- Platform administrator.
+- Content administrator.
+- Standard user.
+- Restricted or supervised profile.
+
+Never trust role values supplied by the client.
+
+Use trusted Firebase custom claims or server-controlled role records for privileged authorization.
+
+A normal user must never be able to grant themselves administrator privileges.
+
+## 3.3 Firestore security
+
+Create comprehensive Firestore security rules.
+
+Rules must:
+
+- Require authentication for private user data.
+- Validate document ownership.
+- Prevent unauthorized profile access.
+- Prevent unauthorized watchlist modifications.
+- Prevent unauthorized playback-history modifications.
+- Restrict administrator operations.
+- Protect subscription information.
+- Prevent arbitrary role modifications.
+- Validate permitted fields.
+- Prevent users from modifying protected server-managed fields.
+- Restrict access to private user preferences and viewing history.
+
+Default to denying access unless a specific operation is explicitly authorized.
+
+Create appropriate Firestore indexes.
+
+## 3.4 Firebase Storage security
+
+Where Storage is used:
+
+- Validate upload authorization.
+- Restrict file sizes.
+- Restrict permitted file types.
+- Validate file ownership.
+- Prevent unauthorized file access.
+- Avoid public access to private user uploads.
+- Apply appropriate upload restrictions.
+
+Do not store large video files in Firebase Storage by default.
+
+Use a proper video hosting and delivery provider for substantial streaming media.
+
+## 3.5 API security
+
+All sensitive external API credentials must remain server-side.
+
+Never expose:
+
+- Private API keys.
+- Service account credentials.
+- Firebase Admin credentials.
+- Payment provider secrets.
+- Webhook signing secrets.
+- Private video provider tokens.
+
+Implement:
+
+- Server-side validation.
+- Authentication checks.
+- Authorization checks.
+- Rate limiting.
+- Request-size limits.
+- CORS restrictions.
+- Secure error handling.
+- Appropriate security headers.
+- Input sanitization.
+- Safe output rendering.
+
+Avoid unrestricted API proxy endpoints.
+
+Prevent SSRF vulnerabilities by validating permitted outbound destinations.
+
+Do not accept arbitrary user-provided URLs for server-side fetching.
+
+## 3.6 Application security
+
+Protect against:
+
+- Cross-site scripting (XSS).
+- Cross-site request forgery where applicable.
+- Injection vulnerabilities.
+- Broken access control.
+- Insecure direct object references.
+- Session misuse.
+- Credential leakage.
+- Unauthorized data access.
+- Malicious file uploads.
+- Excessive API requests.
+- Dependency vulnerabilities.
+
+Use secure cookie settings if cookie-based sessions are implemented.
+
+Use appropriate Content Security Policy headers.
+
+Avoid dangerouslySetInnerHTML unless absolutely necessary and properly sanitized.
+
+Do not disable browser security protections to make integrations work.
+
+## 3.7 Firebase App Check
+
+Prepare Firebase App Check integration.
+
+Use supported App Check providers in production where configured.
+
+Document setup requirements.
+
+Do not pretend App Check is active if it has not been configured.
+
+## 3.8 Security documentation
+
+Include:
+
+- Firestore security rules.
+- Storage security rules.
+- Environment variable documentation.
+- API security architecture.
+- Authentication architecture.
+- Authorization architecture.
+- Deployment security checklist.
+- Incident-sensitive configuration guidance.
+
+Never leave production security rules open.
+
+Never use unrestricted database access for convenience.
+
+# 4. EXTREMELY LIGHTWEIGHT ARCHITECTURE
+
+The entire platform must be lightweight, efficient and optimized.
+
+This is a non-negotiable requirement.
+
+Do not sacrifice performance for unnecessary visual effects or dependencies.
+
+Implement:
+
+- Route-based code splitting.
+- Lazy-loaded pages.
+- Lazy-loaded images.
+- Responsive image delivery.
+- Appropriate image formats.
+- Optimized SVGs.
+- Efficient React rendering.
+- Selective state updates.
+- Debounced search.
+- Pagination.
+- Efficient database queries.
+- Appropriate caching.
+- Dynamic imports for heavy features.
+- Cleanup of event listeners.
+- Cleanup of Firebase subscriptions.
+- Minimal third-party dependencies.
+
+Avoid unnecessary:
+
+- Animation frameworks.
+- Large component libraries.
+- Charting libraries.
+- Duplicate packages.
+- Global state.
+- Real-time listeners.
+- Background polling.
+- Large video downloads.
+- High-resolution assets where they are not needed.
+
+Do not preload multiple videos.
+
+Do not autoplay multiple media streams.
+
+Use poster images and load video sources only when appropriate.
+
+Avoid loading the entire content catalog at once.
+
+Make the initial application load as small as reasonably possible.
+
+Analyze the production bundle and resolve unnecessarily large dependencies.
+
+# 5. COMPLETE DESIGN SYSTEM
+
+Create an exceptionally beautiful cinematic streaming experience.
+
+DESIGN DIRECTION:
+
+- Premium dark-first interface.
+- Sophisticated cinematic backgrounds.
+- Elegant typography.
+- Rich but controlled visual contrast.
+- Large editorial imagery.
+- Immersive hero sections.
+- Refined poster cards.
+- Beautiful gradients where appropriate.
+- Smooth but subtle transitions.
+- Minimal interface clutter.
+
+COLOR PALETTE:
+
+Use a carefully developed original color system.
+
+Suggested direction:
+
+- Background: deep charcoal or near-black.
+- Elevated surfaces: dark graphite.
+- Secondary surfaces: slightly lighter charcoal.
+- Primary accent: distinctive crimson, violet or another original brand accent.
+- Secondary accent: restrained warm gold or muted blue.
+- Primary text: soft white.
+- Secondary text: muted gray.
+- Success: accessible green.
+- Warning: warm amber.
+- Error: accessible red.
+
+Do not use excessive neon colors.
+
+Do not make the entire interface glow.
+
+TYPOGRAPHY:
+
+Use Inter, Geist or another appropriate modern typeface.
+
+Create consistent typography for:
+
+- Navigation.
+- Hero titles.
+- Content headings.
+- Movie titles.
+- Descriptions.
+- Metadata.
+- Buttons.
+- Labels.
+- Supporting information.
+
+IMAGERY:
+
+Use high-quality cinematic imagery.
+
+Use appropriate landscape images for featured content and portrait imagery for movie posters.
+
+Implement image fallbacks.
+
+Avoid broken images.
+
+Use lazy loading.
+
+Use image optimization and sensible dimensions.
+
+Do not assume remote image URLs are always available.
+
+Create attractive fallback artwork when images are missing.
+
+ANIMATIONS:
+
+Use subtle animations for:
+
+- Navigation transitions.
+- Content cards.
+- Modals.
+- Menus.
+- Page transitions.
+- Loading indicators.
+- Playback controls.
+- Hover states.
+
+Respect reduced-motion preferences.
+
+Avoid animations that delay navigation or increase unnecessary rendering costs.
+
+# 6. APPLICATION SHELL AND NAVIGATION
+
+Create a complete responsive application shell.
+
+DESKTOP NAVIGATION:
+
+Include:
+
+- Original brand logo.
+- Home.
+- Discover.
+- Movies.
+- Series.
+- Categories.
+- My List.
+- Continue Watching.
+- Search.
+- Notifications where applicable.
+- Profile selector.
+
+Create a beautiful top navigation bar with appropriate transparency and scrolling behavior.
+
+On scroll, adapt the navigation background to preserve readability.
+
+MOBILE NAVIGATION:
+
+Create a deliberately designed mobile experience.
+
+Include:
+
+- Compact branding.
+- Mobile-friendly navigation.
+- Search access.
+- Profile access.
+- Touch-friendly content cards.
+- Responsive content carousels.
+- Adapted media detail pages.
+- Mobile-friendly playback controls.
+
+Do not simply compress the desktop navigation.
+
+Ensure that the interface works on small screens without horizontal overflow.
+
+# 7. HOMEPAGE: CINEMATIC DISCOVERY
+
+The homepage must be one of the strongest parts of the application.
+
+Create a sophisticated cinematic experience.
+
+Include:
+
+## Hero section
+
+Create a large cinematic featured-content section.
+
+Display:
+
+- Background artwork.
+- Content title.
+- Short synopsis.
+- Genre.
+- Release year.
+- Maturity rating where available.
+- Runtime or season information.
+- Play button.
+- More information button.
+- Add to My List button.
+
+Use subtle gradients to ensure text readability.
+
+Use responsive hero layouts.
+
+Avoid automatically downloading or playing full videos in the hero section.
+
+## Content collections
+
+Implement horizontal content rows such as:
+
+- Trending Now.
+- Popular Movies.
+- Popular Series.
+- Recently Added.
+- New Releases.
+- Top Rated.
+- Recommended for You.
+- Continue Watching.
+- Because You Watched.
+- Award-Winning Titles.
+- Documentaries.
+- Family Entertainment.
+- Hidden Gems.
+- Popular in Your Region where data is legitimately available.
+
+Each row must display meaningful content.
+
+Do not create endless duplicated placeholder rows.
+
+## Content cards
+
+Cards should support:
+
+- Poster artwork.
+- Title.
+- Release year.
+- Rating where available.
+- Content type.
+- Hover details on desktop.
+- Touch-friendly actions on mobile.
+- Add to watchlist.
+- Quick details.
+- Navigation to the full media page.
+
+Make the card interactions elegant and responsive.
+
+# 8. DISCOVERY AND SEARCH
+
+Build a complete discovery experience.
+
+Include:
+
+- Global search.
+- Search suggestions.
+- Genre filters.
+- Content-type filters.
+- Release-year filters.
+- Rating filters where data supports them.
+- Sorting.
+- Popular searches where appropriate.
+- Search history.
+- Empty search results.
+- Loading states.
+- Search error handling.
+
+Allow users to discover movies, series, documentaries and other supported media types.
+
+Use server-side search or an appropriate external metadata API integration where needed.
+
+Debounce search input.
+
+Avoid downloading the entire media catalog to search locally.
+
+# 9. MEDIA DETAIL PAGES
+
+Every movie and television series must have a detailed media page.
+
+Include:
+
+- Large cinematic backdrop.
+- Poster.
+- Title.
+- Synopsis.
+- Release year.
+- Genre.
+- Runtime.
+- Maturity rating.
+- Cast.
+- Crew where available.
+- Production information.
+- Available seasons and episodes for series.
+- Similar content.
+- Recommendations.
+- Trailer where an authorized trailer is available.
+- Add to My List.
+- Play or Resume Watching.
+
+Provide clear loading and unavailable-content states.
+
+Never display fake cast information or fabricated media metadata.
+
+# 10. MOVIES AND TELEVISION SERIES
+
+Support multiple content types:
+
+- Movies.
+- Television series.
+- Seasons.
+- Episodes.
+- Documentaries.
+- Animation.
+- Other legally supported content categories.
+
+For series:
+
+- Display seasons.
+- Display episodes.
+- Display episode descriptions.
+- Display episode runtimes.
+- Show episode thumbnails where available.
+- Support next-episode navigation.
+- Track episode completion.
+- Remember viewing progress.
+
+Build a data model that distinguishes movies from episodic content.
+
+Do not treat a series as a single ordinary movie record.
+
+# 11. VIDEO PLAYBACK ENGINE
+
+This is a critical component.
+
+Build a reusable and carefully designed video player.
+
+The player should support:
+
+- Play.
+- Pause.
+- Seek.
+- Volume.
+- Mute.
+- Fullscreen.
+- Playback speed.
+- Quality selection where supported.
+- Subtitle selection where supported.
+- Audio track selection where supported.
+- Playback progress.
+- Resume watching.
+- Keyboard controls.
+- Loading indicators.
+- Error states.
+- Retry behavior.
+- Next episode where applicable.
+- Skip-intro functionality when valid timestamps exist.
+- Picture-in-picture where supported.
+
+Use native HTML5 video where appropriate.
+
+Use hls.js only when necessary.
+
+Support native HLS playback on compatible browsers.
+
+Use an appropriate player abstraction so the video provider can be changed without rewriting the entire application.
+
+## Video provider integration
+
+Design a provider adapter architecture.
+
+Prepare integration points for legitimate streaming providers and video hosting services.
+
+Support authorized stream types such as:
+
+- HLS.
+- MPEG-DASH.
+- MP4 for appropriate test and demonstration media.
+
+Do not assume that metadata API access grants streaming rights.
+
+Do not scrape copyrighted streaming services.
+
+Do not bypass DRM.
+
+Do not expose private video URLs or permanent access tokens.
+
+Where protected streaming is required, use provider-managed authorization and DRM systems.
+
+Use short-lived signed playback URLs where supported.
+
+Verify playback entitlements on the trusted backend before issuing protected playback access.
+
+Do not store protected stream credentials in public Firestore documents.
+
+## Player security
+
+Validate playback source authorization.
+
+Do not allow a user to inject arbitrary stream URLs into a privileged playback API.
+
+Validate permitted video hosts and provider identifiers.
+
+Protect playback endpoints with authentication and authorization.
+
+Do not expose private signing keys.
+
+Do not log private playback tokens.
+
+Implement appropriate expiration and error handling.
+
+## When no video provider is configured
+
+Create a clearly labeled demonstration playback mode using legally permitted public sample videos or locally supplied test assets.
+
+Do not pretend that a placeholder video is a real licensed movie.
+
+Build the full player interface and integration adapter now.
+
+Allow real video providers to be connected later through environment variables and server-side configuration.
+
+# 12. USER PROFILES
+
+Implement a complete profile management system.
+
+Users should be able to create and manage multiple profiles within an account where the product configuration permits.
+
+Include:
+
+- Profile name.
+- Avatar.
+- Profile preferences.
+- Language preferences.
+- Content preferences.
+- Viewing history.
+- Watchlist.
+- Recommendation preferences.
+- Parental restrictions.
+
+Allow users to switch profiles.
+
+Profile-specific data must remain properly isolated.
+
+One profile must not accidentally inherit another profile's private viewing history or watchlist.
+
+Implement profile creation, editing and deletion with appropriate authorization.
+
+# 13. PARENTAL CONTROLS AND CONTENT RESTRICTIONS
+
+Implement age-appropriate content controls.
+
+Include:
+
+- Content maturity classifications where supported.
+- Restricted profiles.
+- Profile PIN protection where appropriate.
+- Parental restriction settings.
+- Content filtering.
+- Restricted search results.
+
+Do not rely on client-side filtering alone for access restrictions.
+
+Enforce applicable restrictions through trusted backend logic.
+
+Clearly distinguish actual age verification from a simple date-of-birth input.
+
+Do not claim regulatory age verification has been completed when it has not.
+
+# 14. MY LIST AND PERSONAL LIBRARY
+
+Create a complete personal library.
+
+Include:
+
+- My Watchlist.
+- Favorites.
+- Recently Watched.
+- Continue Watching.
+- Completed Content.
+- Saved Collections.
+
+Users should be able to:
+
+- Add content.
+- Remove content.
+- Create personal collections where appropriate.
+- Sort content.
+- Filter content.
+- Continue playback.
+- Resume at the last saved position.
+
+Synchronize the library appropriately.
+
+Prevent duplicate entries.
+
+Maintain profile-level isolation.
+
+# 15. WATCH HISTORY AND PLAYBACK PROGRESS
+
+Implement reliable playback progress tracking.
+
+Track:
+
+- Content identifier.
+- Profile identifier.
+- Current playback position.
+- Total duration where available.
+- Last watched time.
+- Completion state.
+- Season and episode where applicable.
+
+Update progress periodically and at appropriate playback lifecycle events.
+
+Do not write to Firestore every second.
+
+Use debouncing, sensible intervals and lifecycle-aware persistence.
+
+Support resuming playback from the correct position.
+
+Allow users to clear individual history entries or clear their history where supported.
+
+Respect user privacy settings.
+
+# 16. RECOMMENDATION ENGINE
+
+Build an initial recommendation system using available application data.
+
+Consider:
+
+- Watch history.
+- Genres.
+- Favorites.
+- Content ratings.
+- Search activity where appropriate.
+- Similar titles.
+- Popularity.
+- Completion behavior.
+- Explicit user preferences.
+
+Start with a lightweight rules-based recommendation engine.
+
+Create an architecture that can later support more advanced machine learning or AI recommendations.
+
+Do not require paid AI APIs for the initial application.
+
+Never invent personalized recommendations based on nonexistent user behavior.
+
+Provide reasonable discovery recommendations for new users.
+
+Give users appropriate privacy controls over recommendation-related data.
+
+# 17. ACCOUNT AND SUBSCRIPTION MANAGEMENT
+
+Prepare the application for future commercial monetization.
+
+Include:
+
+- Account settings.
+- Subscription overview.
+- Plan information.
+- Billing history where available.
+- Upgrade and cancellation workflows where supported.
+
+Prepare an optional Stripe integration adapter.
+
+IMPORTANT PAYMENT SECURITY:
+
+- Use trusted hosted checkout.
+- Never collect raw card details directly.
+- Never trust subscription status supplied by the frontend.
+- Verify webhook signatures.
+- Process payment events on the trusted backend.
+- Store subscription entitlements securely.
+- Prevent unauthorized entitlement modifications.
+- Make webhook processing idempotent.
+
+If payment credentials are not available, provide a clearly labeled development mode.
+
+Do not simulate real successful payments.
+
+Do not claim that subscriptions are active without verified payment state.
+
+# 18. CONTENT ADMINISTRATION
+
+Create a protected content administration area.
+
+Authorized administrators should be able to:
+
+- Add content metadata.
+- Edit content metadata.
+- Manage featured content.
+- Manage categories.
+- Manage collections.
+- Manage seasons and episodes.
+- Manage poster and backdrop references.
+- Manage trailer references.
+- Configure authorized playback providers.
+- Publish and unpublish content.
+
+Use server-enforced administrator authorization.
+
+Do not allow ordinary users to access administration operations.
+
+Do not store provider signing credentials in administrator-editable public documents.
+
+Keep content metadata and protected playback configuration separate.
+
+# 19. FIREBASE DATA ARCHITECTURE
+
+Use Cloud Firestore as the primary database.
+
+Design a scalable, well-organized structure.
+
+Suggested collections:
+
+- users
+- profiles
+- content
+- seasons
+- episodes
+- watchlists
+- watchHistory
+- playbackProgress
+- userPreferences
+- notifications
+- subscriptions
+- collections
+- adminActivity
+
+Adapt the architecture when a better solution is justified.
+
+For each collection, define:
+
+- Document ownership.
+- Relationships.
+- Required fields.
+- Optional fields.
+- Validation.
+- Access permissions.
+- Index requirements.
+
+Avoid unnecessary document duplication.
+
+Avoid unbounded arrays.
+
+Use subcollections or separate documents when appropriate.
+
+Use pagination for large datasets.
+
+Use server timestamps.
+
+Use transactions or batched operations where consistency requires them.
+
+Separate public catalog metadata from private account information and protected playback configuration.
+
+# 20. EXTERNAL API INTEGRATION ARCHITECTURE
+
+Create a clean API integration layer.
+
+The frontend must never communicate directly with external providers using private API credentials.
+
+Use server-side integrations for sensitive services.
+
+Prepare adapters for:
+
+1. Content metadata.
+2. Authorized video playback.
+3. Optional payment processing.
+4. Optional analytics.
+5. Optional notification services.
+
+Create interfaces so providers can be replaced later without major application restructuring.
+
+Use environment variables.
+
+Provide:
+
+.env.example
+
+Document each variable.
+
+Suggested configuration categories:
+
+- Firebase public client configuration.
+- Metadata API configuration.
+- Server-side metadata credentials.
+- Video provider credentials.
+- Payment provider credentials.
+- Webhook secrets.
+- Backend configuration.
+
+Use placeholders only in the example file.
+
+Never put real secrets in source code.
+
+## Missing credentials and integrations
+
+The application must still run when external services have not yet been configured.
+
+Implement a clean development/demo mode.
+
+Provide:
+
+- Clearly identified demo content.
+- Local demonstration data.
+- Working navigation.
+- Working filters.
+- Functional watchlists where supported by the demo architecture.
+- Functional player controls with authorized test media.
+- Mock recommendation data where clearly identified.
+- Empty states for unavailable production integrations.
+
+Implement explicit provider readiness checks.
+
+When a real integration is unavailable, display a useful message and instructions.
+
+Do not create fake API success responses.
+
+Do not silently substitute demo data for production data.
+
+Make switching from demo mode to real provider integrations straightforward.
+
+# 21. NODE.JS BACKEND ARCHITECTURE
+
+Use Node.js only where it provides a genuine benefit.
+
+Implement a lightweight backend layer for operations requiring trusted server-side execution.
+
+Possible endpoints include:
+
+- Content metadata retrieval.
+- Search.
+- Playback authorization.
+- Subscription entitlement verification.
+- Administrative operations.
+- Provider webhook processing.
+
+Use Firebase Cloud Functions where suitable.
+
+Alternatively, create a portable Node.js API that can be adapted to Vercel Functions or another supported serverless environment.
+
+Keep frontend and backend responsibilities separate.
+
+Validate incoming requests.
+
+Authenticate requests.
+
+Authorize every protected operation.
+
+Use structured error responses.
+
+Apply rate limits.
+
+Avoid unnecessary backend complexity.
+
+Do not create server endpoints that expose administrative capabilities to ordinary authenticated users.
+
+# 22. CONTENT DELIVERY AND CACHING
+
+Design for efficient content delivery.
+
+Use an appropriate CDN or streaming provider for production video.
+
+Do not stream large video files through ordinary Firestore documents.
+
+Do not use Firebase Storage as a replacement for a dedicated video delivery system without a justified reason.
+
+Implement sensible caching for public metadata.
+
+Do not cache private account data publicly.
+
+Do not cache protected playback credentials beyond their permitted lifetime.
+
+Use appropriate cache-control headers.
+
+Optimize poster and backdrop images.
+
+Use responsive image sizes.
+
+Lazy-load off-screen media artwork.
+
+Avoid unnecessary network requests.
+
+# 23. RESPONSIVE DESIGN
+
+The application must be excellent on:
+
+- Small smartphones.
+- Large smartphones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+- Ultra-wide screens.
+
+Implement deliberate responsive behavior.
+
+On mobile:
+
+- Adapt navigation.
+- Make poster cards touch-friendly.
+- Avoid excessive hover-dependent interactions.
+- Use readable text sizes.
+- Adapt media details.
+- Provide usable playback controls.
+- Ensure dialogs fit the screen.
+
+On desktop:
+
+- Use larger cinematic layouts.
+- Display sophisticated content rows.
+- Support elegant hover interactions.
+- Use appropriate whitespace.
+- Take advantage of wider screens.
+
+Prevent horizontal overflow.
+
+Test multiple viewport widths.
+
+# 24. ACCESSIBILITY
+
+Implement accessibility throughout.
+
+Include:
+
+- Semantic HTML.
+- Accessible navigation.
+- Proper heading hierarchy.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible forms.
+- Accessible dialogs.
+- Screen-reader-friendly controls.
+- Sufficient color contrast.
+- Video caption support where available.
+- Keyboard-accessible player controls.
+- Reduced-motion support.
+
+Do not sacrifice accessibility for cinematic design.
+
+# 25. ERROR HANDLING AND APPLICATION RELIABILITY
+
+Implement a consistent error-handling architecture.
+
+Handle:
+
+- Authentication failures.
+- Missing content.
+- API errors.
+- Network failures.
+- Playback errors.
+- Invalid stream sources.
+- Expired playback authorization.
+- Missing credentials.
+- Database permission failures.
+- Failed image requests.
+- Upload errors.
+- Payment integration errors.
+- Unexpected application exceptions.
+
+Provide helpful user-facing messages.
+
+Never expose private technical details or stack traces.
+
+Add appropriate retry mechanisms.
+
+Use error boundaries.
+
+Prevent failed operations from leaving the UI in an inconsistent state.
+
+Include loading, empty, success and error states for all major features.
+
+# 26. TESTING AND QUALITY ASSURANCE
+
+Test the actual implementation.
+
+Do not assume that code is correct simply because it compiles.
+
+Use suitable tools such as:
+
+- Vitest.
+- React Testing Library.
+- Playwright where available.
+- Firebase Emulator Suite.
+- Appropriate API tests.
+
+Test:
+
+AUTHENTICATION:
+- Registration.
+- Login.
+- Logout.
+- Password reset.
+- Protected routes.
+
+PROFILES:
+- Create profiles.
+- Switch profiles.
+- Edit profiles.
+- Delete profiles.
+- Profile isolation.
+
+DISCOVERY:
+- Homepage loading.
+- Search.
+- Filters.
+- Content details.
+- Recommendations.
+
+LIBRARY:
+- Add to watchlist.
+- Remove from watchlist.
+- Watch history.
+- Continue watching.
+- Playback progress.
+
+VIDEO:
+- Play.
+- Pause.
+- Seek.
+- Volume.
+- Fullscreen.
+- Error handling.
+- Unauthorized playback prevention.
+- Resume functionality.
+
+ADMINISTRATION:
+- Protected access.
+- Content management.
+- Role enforcement.
+
+SECURITY:
+- Unauthorized document access.
+- Cross-profile access.
+- Unauthorized role changes.
+- Invalid API requests.
+- Rate limiting.
+- Sensitive information exposure.
+
+RESPONSIVENESS:
+- Mobile.
+- Tablet.
+- Desktop.
+
+PRODUCTION:
+- TypeScript checks.
+- Production build.
+- Route handling.
+- Environment configuration.
+- Asset resolution.
+
+Fix identified errors before declaring completion.
+
+Do not claim that an integration or security test passed unless it was actually performed.
+
+# 27. DEPLOYMENT-FIRST ENGINEERING
+
+The entire project must be prepared for deployment.
+
+Target:
+
+- Vercel.
+- Netlify.
+- Firebase Hosting.
+
+Use Vite for the frontend.
+
+Keep the backend deployment architecture portable.
+
+Provide the appropriate configuration files.
+
+For example:
+
+- vercel.json where necessary.
+- netlify.toml where necessary.
+- Firebase configuration where applicable.
+- package.json.
+- TypeScript configuration.
+- Vite configuration.
+- .env.example.
+- .gitignore.
+- README.md.
+
+Ensure:
+
+- SPA routes work after refresh.
+- Static assets resolve correctly.
+- Production environment variables are supported.
+- No localhost-only dependencies exist.
+- No private credentials are exposed.
+- Backend routes are configured correctly.
+- API URLs can be configured.
+- Authentication domains can be configured.
+- Firebase rules and indexes are included.
+- Build scripts work correctly.
+
+Required scripts:
+
+npm run dev
+npm run build
+npm run preview
+
+Also provide appropriate type-checking and testing scripts.
+
+The application must be structured so it can be cloned from GitHub and deployed.
+
+Do not claim that external services are configured merely because their environment variables have been declared.
+
+# 28. REQUIRED PROJECT STRUCTURE
+
+Use a clean, maintainable and reasonably compact structure.
+
+Suggested structure:
+
+streaming-platform/
+│
+├── public/
+│   ├── favicon.svg
+│   ├── logo.svg
+│   ├── images/
+│   └── manifest.webmanifest
+│
+├── src/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   ├── router.tsx
+│   │   └── providers.tsx
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── layout/
+│   │   ├── media/
+│   │   ├── player/
+│   │   └── feedback/
+│   │
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── onboarding/
+│   │   ├── home/
+│   │   ├── discovery/
+│   │   ├── search/
+│   │   ├── content/
+│   │   ├── movies/
+│   │   ├── series/
+│   │   ├── profiles/
+│   │   ├── watchlist/
+│   │   ├── history/
+│   │   ├── recommendations/
+│   │   ├── playback/
+│   │   ├── subscriptions/
+│   │   ├── admin/
+│   │   └── settings/
+│   │
+│   ├── hooks/
+│   ├── services/
+│   │   ├── firebase/
+│   │   ├── api/
+│   │   ├── video/
+│   │   └── metadata/
+│   │
+│   ├── types/
+│   ├── utils/
+│   ├── config/
+│   ├── styles/
+│   └── main.tsx
+│
+├── functions/
+│   └── src/
+│
+├── firebase/
+│   ├── firestore.rules
+│   ├── firestore.indexes.json
+│   └── storage.rules
+│
+├── tests/
+│
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── vercel.json
+├── netlify.toml
+├── firebase.json
+└── README.md
+
+Adjust this structure if there is a technically better approach.
+
+Do not create hundreds of files unnecessarily.
+
+Keep the architecture organized, maintainable and easy to understand.
+
+# 29. REQUIRED APPLICATION PAGES
+
+Implement the complete application.
+
+Include:
+
+1. Landing page.
+2. Login.
+3. Registration.
+4. Password recovery.
+5. Onboarding.
+6. Profile selection.
+7. Homepage.
+8. Discover.
+9. Search.
+10. Movies.
+11. Television series.
+12. Genre/category browsing.
+13. Individual movie detail.
+14. Individual series detail.
+15. Season and episode details.
+16. Video player.
+17. My List.
+18. Continue Watching.
+19. Watch History.
+20. User profile settings.
+21. Account settings.
+22. Subscription management foundation.
+23. Parental controls.
+24. Notifications where implemented.
+25. Content administration.
+26. Not-found page.
+
+Every page must have appropriate navigation and functional interactions.
+
+Do not create empty pages simply to satisfy a page count.
+
+# 30. BRANDING AND POLISH
+
+Treat the product as a real entertainment brand.
+
+Create:
+
+- Original SVG logo.
+- Matching favicon.
+- Application loading screen.
+- Custom 404 page.
+- Elegant authentication branding.
+- Consistent buttons.
+- Consistent cards.
+- Consistent dialogs.
+- Custom notifications.
+- Beautiful skeleton loaders.
+- Custom empty states.
+- Refined page transitions.
+
+Ensure the browser tab displays the correct application name and favicon.
+
+The logo must not look like a generic placeholder.
+
+Do not leave default Vite branding anywhere.
+
+# 31. FINAL ACCEPTANCE CRITERIA
+
+The project cannot be declared complete until the following have been addressed:
+
+- Original branding exists.
+- Logo and favicon exist.
+- The application has a coherent design system.
+- All major pages are implemented.
+- Authentication architecture is complete.
+- Profile management works.
+- Content discovery works.
+- Search works with available data.
+- Media details work.
+- Watchlists work.
+- Playback progress works.
+- Video player controls work.
+- Video provider integration points exist.
+- Firebase integration is properly prepared.
+- Node.js backend operations are implemented where needed.
+- Security rules are provided.
+- API secrets are protected.
+- Administrative permissions are enforced.
+- Mobile layouts work.
+- Loading and error states exist.
+- Application performance is optimized.
+- Production build succeeds.
+- Deployment configurations are included.
+- Documentation is complete.
+
+If external credentials are missing, clearly identify which integrations are ready for connection and which require configuration.
+
+Do not invent successful API connections.
+
+Do not pretend protected playback works without a configured provider.
+
+Do not present mock functionality as real production functionality.
+
+# 32. FINAL EXECUTION INSTRUCTIONS
+
+BEGIN BUILDING THE ENTIRE APPLICATION NOW.
+
+First, establish the architecture, visual system, application routes, data models, security boundaries and provider adapters.
+
+Then implement the actual application files.
+
+Work systematically, but do not stop after creating the architecture or a partial frontend.
+
+Implement the complete user experience, functional interactions, Firebase integration layer, backend foundation, video player, content provider adapters, security rules, deployment configurations and documentation.
+
+Use reasonable demonstration data when external services are unavailable.
+
+Make the application fully usable in its development mode without requiring me to immediately provide API credentials.
+
+Make it straightforward to connect Firebase and external APIs later without restructuring the entire project.
+
+Run all available checks.
+
+Inspect the final code.
+
+Resolve errors.
+
+Test the production build.
+
+Verify routing and asset paths.
+
+Inspect security rules.
+
+Check responsive layouts.
+
+Review the production dependency bundle.
+
+Do not claim a test passed unless it was actually executed.
+
+If a feature requires an external account, credential, licensed content or provider configuration, implement its integration boundary properly and explain exactly how to activate it.
+
+Do not stop because some external credentials are unavailable.
+
+Deliver as much of the complete application as the environment permits.
+
+THE FINAL PRODUCT MUST BE:
+
+- Cinematic.
+- Original.
+- Premium.
+- Extremely lightweight.
+- Fully responsive.
+- Secure by design.
+- Functionally cohesive.
+- Maintainable.
+- API-ready.
+- Firebase-ready.
+- Video-provider-ready.
+- Deployment-ready.
+
+**SECURITY FIRST. PERFORMANCE ALWAYS. CINEMATIC EXPERIENCE EVERYWHERE.**
+
+Build this as a serious commercial streaming platform, not a visual demonstration.

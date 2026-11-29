@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 44" fill="none">
+  <rect x="2" y="4" width="36" height="36" rx="9" fill="#121216" stroke="#27272A" stroke-width="1.5" />
+  <path d="M10.5 13L18.9 32H21.1L29.5 13H24.9L20 24.8L15.1 13H10.5Z" fill="#F4F4F6" />
+  <path d="M17.8 13L20 18.4L22.2 13H17.8Z" fill="#E11D48" />
+  <text x="48" y="30" fill="#F4F4F6" font-family="Outfit, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="0.16em">VELOR</text>
+</svg>
